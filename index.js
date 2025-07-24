@@ -34,7 +34,11 @@ class EmotionObject {
     }
 
     getOnomatopoeiaWords() {
-        return [];
+        const wordArray = [];
+        for (const word of this.onomatopoeia) {
+            wordArray.push(new Word(word, dictionary[word], pictureDictionary[word]));
+        }
+        return wordArray;
     }
 
     getHtmlContainerString() {
