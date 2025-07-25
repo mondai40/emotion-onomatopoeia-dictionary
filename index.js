@@ -1,9 +1,7 @@
-const wordEmotionHashMap = {
-    "happy": happy
-};
 const dictionary = {
     "bling": "flashy, ostentatious jewelry",
 }
+
 const pictureDictionary = {
     "bling": "https://cdn.pixabay.com/photo/2017/12/30/13/37/happy-new-year-3050088_1280.jpg",
 }
@@ -20,17 +18,20 @@ class Word {
         this.pictureUrl = pictureUrl;
     }
 }
+
 class EmotionObject {
     emotion;
     description;
     color;
     onomatopoeia;
+    emoji;
 
-    constructor(emotion, description, color, onomatopoeia) {
+    constructor(emotion, description, color, onomatopoeia, emoji) {
         this.emotion = emotion;
         this.description = description;
         this.color = color;
         this.onomatopoeia = onomatopoeia;
+        this.emoji = emoji;
     }
 
     getOnomatopoeiaWords() {
@@ -41,7 +42,7 @@ class EmotionObject {
         return wordArray;
     }
 
-    getHtmlContainerString() {
+    getHtmlEmotionDetailContainerString() {
         let wordSectionStr = "";
         for (const word of this.getOnomatopoeiaWords()) {
             const wordHtmlStr = `
@@ -55,7 +56,7 @@ class EmotionObject {
         }
 
         const htmlStr = `
-        <div class="${this.color}">
+        <div class="${this.color} border-2 border-black">
             <h1>${this.emotion}</h1>
             <p>${this.description}</p>
             <div>
@@ -66,6 +67,28 @@ class EmotionObject {
 
         return htmlStr;
     }
+
+    getHtmlEmotionWordContainerString() {
+        const htmlStr = `
+        <div class="${this.color} border-2 border-blue-500">
+            <h1>${this.emotion}</h1>
+            <p>${this.emoji}</p>
+            <p>${this.description}</p>
+            <a href="#${this.emotion}"></a>
+        </div>
+        `;
+
+        return htmlStr;
+    }
 }
 
-const happy = new EmotionObject("happy", "feeling or showing pleasure or contentment.", "bg-pink-300", ["bling"]);
+const wordEmotionHashMap = {
+    "happy": new EmotionObject("happy", "feeling or showing pleasure or contentment.", "bg-pink-300", ["bling"], "🥳")
+};
+
+const emotionWordContainer = document.getElementById("emotion-word-container");
+const emotionDetailContainer = document.getElementById("emotion-detail-container");
+Object.keys(wordEmotionHashMap).map(key => {
+    emotionWordContainer.innerHTML += wordEmotionHashMap[key].getHtmlEmotionWordContainerString();
+    emotionDetailContainer.innerHTML += wordEmotionHashMap[key].getHtmlEmotionDetailContainerString();
+});
