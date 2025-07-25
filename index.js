@@ -42,8 +42,30 @@ class EmotionObject {
     }
 
     getHtmlContainerString() {
-        return "";
+        let wordSectionStr = "";
+        for (const word of this.getOnomatopoeiaWords()) {
+            const wordHtmlStr = `
+            <div>
+                <h2>${word.word}</h2>
+                <p>${word.definition}</p>
+                <img src="${word.pictureUrl}">
+            </div>
+            `;
+            wordSectionStr += wordHtmlStr;
+        }
+
+        const htmlStr = `
+        <div class="${this.color}">
+            <h1>${this.emotion}</h1>
+            <p>${this.description}</p>
+            <div>
+                ${wordSectionStr}
+            </div>
+        </div>
+        `;
+
+        return htmlStr;
     }
 }
 
-const happy = new EmotionObject("happy", "feeling or showing pleasure or contentment.", "bg-red-300", ["bling", "chatter", "chant", "giggle"]);
+const happy = new EmotionObject("happy", "feeling or showing pleasure or contentment.", "bg-pink-300", ["bling"]);
