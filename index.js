@@ -1,10 +1,4 @@
-const dictionary = {
-    "bling": "flashy, ostentatious jewelry",
-}
-
-const pictureDictionary = {
-    "bling": "https://cdn.pixabay.com/photo/2017/12/30/13/37/happy-new-year-3050088_1280.jpg",
-}
+import { dictionary, pictureDictionary } from './module.js';
 
 // 各感情をあらわす単語（ex. happyの場合、bling, chant, chatter)
 class Word {
