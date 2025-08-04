@@ -50,7 +50,7 @@ class EmotionObject {
         }
 
         const htmlStr = `
-        <div class="${this.color} border-2 border-black">
+        <div class="${this.color}">
             <h1>${this.emotion}</h1>
             <p>${this.description}</p>
             <div>
@@ -64,10 +64,10 @@ class EmotionObject {
 
     getHtmlEmotionWordContainerString() {
         const htmlStr = `
-        <div class="${this.color} border-2 border-blue-500">
-            <h1>${this.emotion}</h1>
-            <p>${this.emoji}</p>
-            <p>${this.description}</p>
+        <div class="${this.color} text-white text-center w-full px-8 pt-4 pb-8 space-y-2 border-2 border-blue-500"">
+            <h1 class="text-3xl font-bold">${this.emotion}</h1>
+            <p class="text-4xl">${this.emoji}</p>
+            <p class="text-sm">${this.description}</p>
             <a href="#${this.emotion}"></a>
         </div>
         `;
