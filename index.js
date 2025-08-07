@@ -40,7 +40,7 @@ class EmotionObject {
         let wordSectionStr = "";
         for (const word of this.getOnomatopoeiaWords()) {
             const wordHtmlStr = `
-            <div class="bg-white text-black flex flex-row p-1 items-center">
+            <div class="bg-white text-black flex flex-row p-1 items-center lg:w-5/12">
                 <div class="w-8/12 p-3">
                     <h2 class="text-2xl mb-4 font-semibold">${word.word}</h2>
                     <p>${word.definition}</p>
@@ -59,7 +59,7 @@ class EmotionObject {
                 <h1 class="text-3xl font-bold mb-2">${this.emotion}</h1>
                 <p>${this.description}</p>
             </div>
-            <div class="space-y-4">
+            <div class="space-y-4 lg:flex lg:flex-row lg:flex-wrap lg:justify-between lg:items-strech lg:space-y-0 lg:gap-4">
                 ${wordSectionStr}
             </div>
         </div>
@@ -70,8 +70,8 @@ class EmotionObject {
 
     getHtmlEmotionWordContainerString() {
         const htmlStr = `
-        <a href="#${this.emotion}" class="block">
-            <div class="${this.color} text-white text-center w-full px-8 pt-6 pb-8 space-y-4">
+        <a href="#${this.emotion}" class="block lg:w-3/12 lg:max-w-full lg:min-h-60">
+            <div class="${this.color} text-white text-center w-full px-8 pt-6 pb-8 h-full flex flex-col justify-center gap-4">
                 <h1 class="text-3xl font-bold">${this.emotion}</h1>
                 <p class="text-4xl">${this.emoji}</p>
                 <p class="text-sm">${this.description}</p>
@@ -85,7 +85,7 @@ class EmotionObject {
 
 const wordEmotionHashMap = {
     "happy": new EmotionObject("happy", "feeling or showing pleasure or contentment.", "bg-pink-300", ["bling", "chatter", "chant", "giggle"], "🥳"),
-    "bad": new EmotionObject("bad", "not such as to be hoped for or desired; unpleasant or unwelcome.", "bg-blue-300", ["ahem", "clatter", "chunk"], "😰"),
+    "bad": new EmotionObject("bad", "not such as to be hoped for or desired; unpleasant or unwelcome.", "bg-blue-300", ["ahem", "clatter", "clunk"], "😰"),
     "fearful": new EmotionObject("fearful", "feeling afraid; showing fear or anxiety.", "bg-green-500", ["buzz", "caw", "crawl"], "😖"),
     "angry": new EmotionObject("angry", "feeling or showing strong annoyance, displeasure, or hostility; full of anger.", "bg-red-500", ["bark", "grunt", "roar", "whack", "smack", "hiss"], "😠"),
     "surprised": new EmotionObject("surprised", "to feel mild astonishment or shock.", "bg-purple-500", ["boom", "honk", "zing"], "😲"),
